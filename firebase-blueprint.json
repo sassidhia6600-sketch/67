@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "UserGoals": {
+      "title": "UserGoals",
+      "description": "Personal body profile (age, gender, weight, height) and daily nutrition targets.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "age": {
+          "type": "integer",
+          "description": "User age in years (13-120)."
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["FEMALE", "MALE", "OTHER"],
+          "description": "Gender used for metabolic BMR estimation."
+        },
+        "weightKg": {
+          "type": "number",
+          "description": "Current body weight in kilograms (30-300)."
+        },
+        "heightCm": {
+          "type": "integer",
+          "description": "Height in centimeters (100-250)."
+        },
+        "activityLevel": {
+          "type": "string",
+          "enum": ["SEDENTARY", "LIGHT", "MODERATE", "ACTIVE"],
+          "description": "Everyday movement level."
+        },
+        "calorieTarget": {
+          "type": "integer",
+          "description": "Daily calorie target in kcal (800-6000)."
+        },
+        "proteinTargetG": {
+          "type": "integer",
+          "description": "Daily protein target in grams (10-500)."
+        },
+        "carbsTargetG": {
+          "type": "integer",
+          "description": "Daily carbohydrate target in grams (10-800)."
+        },
+        "fatTargetG": {
+          "type": "integer",
+          "description": "Daily fat target in grams (10-400)."
+        },
+        "waterTargetMl": {
+          "type": "integer",
+          "description": "Daily hydration target in milliliters (500-6000)."
+        },
+        "goalStyle": {
+          "type": "string",
+          "enum": ["BALANCED", "GENTLE_LOSS", "LEAN_GAIN", "MAINTENANCE"],
+          "description": "User-selected nutrition focus."
+        },
+        "profileCompleted": {
+          "type": "boolean",
+          "description": "Whether the user has confirmed their age, gender, weight, and height."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when goals were first saved (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest goals update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "age",
+        "gender",
+        "weightKg",
+        "heightCm",
+        "activityLevel",
+        "calorieTarget",
+        "proteinTargetG",
+        "carbsTargetG",
+        "fatTargetG",
+        "waterTargetMl",
+        "goalStyle",
+        "profileCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealEntry": {
+      "title": "MealEntry",
+      "description": "A logged meal or snack entry with calories and macronutrients.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "name": {
+          "type": "string",
+          "description": "Meal title or food description (1-120 characters)."
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"],
+          "description": "Meal slot of the day."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar day key formatted as YYYY-MM-DD."
+        },
+        "calories": {
+          "type": "integer",
+          "description": "Calories in kcal (0-10000)."
+        },
+        "proteinG": {
+          "type": "integer",
+          "description": "Protein in grams (0-1000)."
+        },
+        "carbsG": {
+          "type": "integer",
+          "description": "Carbohydrates in grams (0-1000)."
+        },
+        "fatG": {
+          "type": "integer",
+          "description": "Fat in grams (0-1000)."
+        },
+        "servingNote": {
+          "type": "string",
+          "description": "Optional portion or context note (1-80 characters)."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["QUICK_ADD", "SMART_AI", "FAVORITE"],
+          "description": "How the entry was created."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether this meal is starred for one-tap re-logging."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when meal was logged (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "mealType",
+        "dateKey",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "source",
+        "favorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Daily hydration total in milliliters for a given dateKey.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar day key formatted as YYYY-MM-DD, matching document ID."
+        },
+        "amountMl": {
+          "type": "integer",
+          "description": "Total water intake in milliliters (0-15000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when daily hydration log was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest hydration update."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "amountMl",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserGoals" },
+      "description": "Per-user body metrics (age, gender, weight, height) and daily nutrition targets."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealEntry" },
+      "description": "User's logged meals and snacks."
+    },
+    "/users/{userId}/waterLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "User's daily hydration tracker keyed by YYYY-MM-DD."
+    }
+  }
+}

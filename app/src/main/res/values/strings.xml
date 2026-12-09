@@ -1,0 +1,78 @@
+<resources>
+    <string name="app_name">nnourish</string>
+
+    <!-- Google Mobile Ads (Official Google Test IDs — replace with your AdMob IDs before Play Store release) -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_banner_unit_id" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
+
+    <!-- Welcome & Auth -->
+    <string name="welcome_illustration_desc">Warm breakfast table with fresh berries, avocado toast, and green tea</string>
+    <string name="welcome_headline">Food tracking that fits real life.</string>
+    <string name="welcome_subtitle">Log meals in seconds, understand your daily balance, and build calm consistency without strict rules.</string>
+    <string name="feature_smart_log_title">Smart everyday logging</string>
+    <string name="feature_smart_log_desc">Describe a meal in plain words or tap a quick staple.</string>
+    <string name="feature_macro_clarity_title">Clear calorie &amp; macro balance</string>
+    <string name="feature_macro_clarity_desc">See protein, carbs, and fats at a glance without overwhelm.</string>
+    <string name="feature_real_life_title">Progress without pressure</string>
+    <string name="feature_real_life_desc">Track hydration, favorite meals, and steady 7-day trends.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="welcome_sync_caption">Synced privately to your account</string>
+
+    <!-- Profile Setup (Age, Gender, Weight, Height) -->
+    <string name="profile_setup_title">Tailor your daily target</string>
+    <string name="profile_setup_subtitle">Share your age, gender, weight, and height so nnourish can calculate a realistic daily baseline.</string>
+    <string name="profile_gender_label">Gender</string>
+    <string name="profile_age_label">Age (years)</string>
+    <string name="profile_weight_label">Weight (kg)</string>
+    <string name="profile_height_label">Height (cm)</string>
+    <string name="profile_activity_label">Daily activity</string>
+    <string name="profile_save_start">Save &amp; Start Tracking</string>
+    <string name="profile_recalculate">Recalculate from my stats</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_goals">Goals</string>
+    <string name="action_log_meal">Log meal</string>
+
+    <!-- Today Screen -->
+    <string name="today_calories_remaining">remaining</string>
+    <string name="today_calories_over">over goal</string>
+    <string name="today_eaten_label">Eaten</string>
+    <string name="today_goal_label">Daily goal</string>
+    <string name="today_smart_bar_placeholder">What did you eat? e.g. 2 eggs &amp; toast</string>
+    <string name="today_smart_bar_button">Estimate</string>
+    <string name="today_gentle_checkin">Gentle Daily Check-In</string>
+    <string name="today_refresh_checkin">Reflect on today</string>
+    <string name="today_hydration_title">Hydration</string>
+    <string name="today_empty_meals_title">No meals logged for this day yet</string>
+    <string name="today_empty_meals_tip">Describe what you ate above, or tap + Log meal to add a quick bite.</string>
+
+    <!-- Meal Slots -->
+    <string name="meal_breakfast">Breakfast</string>
+    <string name="meal_lunch">Lunch</string>
+    <string name="meal_dinner">Dinner</string>
+    <string name="meal_snack">Snack</string>
+
+    <!-- Log Meal Sheet -->
+    <string name="sheet_log_meal_title">Log a Meal</string>
+    <string name="sheet_edit_meal_title">Edit Meal</string>
+    <string name="tab_smart_estimate">Smart Estimate</string>
+    <string name="tab_quick_manual">Quick Entry</string>
+    <string name="smart_input_hint">e.g. Oatmeal with blueberries, almond butter and an iced latte</string>
+    <string name="smart_estimate_action">Estimate Calories &amp; Macros</string>
+    <string name="smart_save_all">Add All to Log</string>
+
+    <!-- Progress Screen -->
+    <string name="progress_title">Your Rhythm</string>
+    <string name="progress_subtitle">Steady habits matter more than single days.</string>
+    <string name="progress_7_day_chart">Last 7 Days</string>
+    <string name="progress_favorites_title">Saved Favorites</string>
+    <string name="progress_favorites_empty">Star any logged meal to re-log it here with one tap.</string>
+
+    <!-- Goals Screen -->
+    <string name="goals_title">Personal Profile &amp; Goals</string>
+    <string name="goals_subtitle">Keep your age, weight, height, and targets updated anytime.</string>
+    <string name="goals_save_button">Save Profile &amp; Goals</string>
+    <string name="sign_out">Sign out</string>
+</resources>

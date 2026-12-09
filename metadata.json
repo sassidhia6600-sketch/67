@@ -1,0 +1,6 @@
+{
+  "name": "nnourish",
+  "description": "A simple, stress-free calorie and nutrition tracker for everyday meal logging, macro insights, and smart food parsing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
